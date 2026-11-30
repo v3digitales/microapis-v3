@@ -1,0 +1,343 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "MicroAPIs V3 — Spain Fiscal, Privacy Image & BDNS Grants API",
+    "description": "Suite comercial de Micro-APIs de alto valor en España (**v3digitales**) preparada para **RapidAPI Hub**.\n\n### Endpoints incluidos / Included Endpoints\n- **Validador Fiscal y Bancario España** (`POST /api/v1/validar-fiscal-es`): Validación oficial matemática de DNI/NIF, NIE, CIF, NUSS/NAF e IBAN español (módulo 97 + entidad bancaria). / *Spanish Tax ID, SSN & IBAN mathematical validator.*\n- **Limpiador de Privacidad EXIF y Conversor WebP** (`POST /api/v1/optimizar-imagen`): Elimina el 100 % de metadatos EXIF/GPS, redimensiona y convierte a WebP/PNG/AVIF. / *100% EXIF/GPS privacy stripper & WebP optimizer.*\n- **Radar de Subvenciones y Ayudas España (BDNS)** (`GET /api/v1/subvenciones-bdns`): Consulta estructurada y cacheada (6h) de ayudas públicas filtrable por palabra clave y comunidad. / *Structured Spanish public grants & subsidies radar.*",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "Sistema"
+        ],
+        "summary": "Healthcheck",
+        "description": "Estado operativo del servicio / Service healthcheck.",
+        "operationId": "healthcheck_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/validar-fiscal-es": {
+      "post": {
+        "tags": [
+          "Fiscal y Bancario España"
+        ],
+        "summary": "Validador de DNI/NIE/CIF/NUSS e IBAN español",
+        "description": "Valida matemáticamente documentos fiscales/laborales españoles (DNI/NIF, NIE, CIF, NUSS/NAF)\ny cuentas IBAN españolas (`ES` + 22 dígitos con módulo 97 e identificación de banco).",
+        "operationId": "endpoint_validar_fiscal_api_v1_validar_fiscal_es_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ValidarFiscalRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/optimizar-imagen": {
+      "post": {
+        "tags": [
+          "Privacidad e Imagen"
+        ],
+        "summary": "Limpiador de EXIF/GPS y conversor a WebP/PNG/AVIF",
+        "description": "Elimina el 100 % de metadatos EXIF/GPS/cámara y convierte la imagen a WebP/PNG/AVIF.\nAdmite subida `multipart/form-data` (`file`) o cuerpo `application/json` con `imagen_base64`.",
+        "operationId": "endpoint_optimizar_imagen_api_v1_optimizar_imagen_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_endpoint_optimizar_imagen_api_v1_optimizar_imagen_post"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/subvenciones-bdns": {
+      "get": {
+        "tags": [
+          "Subvenciones España"
+        ],
+        "summary": "Radar estructurado de ayudas y subvenciones públicas (BDNS)",
+        "description": "Devuelve convocatorias y ayudas públicas en España en formato JSON paginado,\ncon caché en memoria de 6 horas y respaldo resiliente.",
+        "operationId": "endpoint_subvenciones_bdns_api_v1_subvenciones_bdns_get",
+        "parameters": [
+          {
+            "name": "palabra_clave",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Palabra clave (ej: digital, empleo, moves)",
+              "default": "",
+              "title": "Palabra Clave"
+            },
+            "description": "Palabra clave (ej: digital, empleo, moves)"
+          },
+          {
+            "name": "comunidad",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Comunidad Autónoma o 'Nacional'",
+              "default": "",
+              "title": "Comunidad"
+            },
+            "description": "Comunidad Autónoma o 'Nacional'"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 50,
+              "minimum": 1,
+              "description": "Resultados por página",
+              "default": 10,
+              "title": "Limit"
+            },
+            "description": "Resultados por página"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Número de página",
+              "default": 1,
+              "title": "Page"
+            },
+            "description": "Número de página"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Body_endpoint_optimizar_imagen_api_v1_optimizar_imagen_post": {
+        "properties": {
+          "file": {
+            "anyOf": [
+              {
+                "type": "string",
+                "contentMediaType": "application/octet-stream"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "File",
+            "description": "Archivo de imagen (multipart/form-data)"
+          },
+          "calidad": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 1.0,
+            "title": "Calidad",
+            "default": 82
+          },
+          "max_ancho": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 8000.0,
+                "minimum": 16.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Ancho"
+          },
+          "formato": {
+            "type": "string",
+            "title": "Formato",
+            "default": "webp"
+          },
+          "descarga_directa": {
+            "type": "boolean",
+            "title": "Descarga Directa",
+            "default": false
+          }
+        },
+        "type": "object",
+        "title": "Body_endpoint_optimizar_imagen_api_v1_optimizar_imagen_post"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "ValidarFiscalRequest": {
+        "properties": {
+          "documento": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Documento",
+            "description": "DNI/NIF, NIE, CIF o Número de la Seguridad Social (NUSS/NAF) español.",
+            "examples": [
+              "B85905495"
+            ]
+          },
+          "iban": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Iban",
+            "description": "IBAN español (ES + 22 dígitos).",
+            "examples": [
+              "ES9121000418450200051332"
+            ]
+          }
+        },
+        "type": "object",
+        "title": "ValidarFiscalRequest",
+        "examples": [
+          {
+            "documento": "B85905495",
+            "iban": "ES9121000418450200051332"
+          },
+          {
+            "documento": "X1234567L"
+          }
+        ]
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}
