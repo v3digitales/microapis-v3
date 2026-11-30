@@ -5,6 +5,11 @@
     "description": "Suite comercial de Micro-APIs de alto valor en España (**v3digitales**) preparada para **RapidAPI Hub**.\n\n### Endpoints incluidos / Included Endpoints\n- **Validador Fiscal y Bancario España** (`POST /api/v1/validar-fiscal-es`): Validación oficial matemática de DNI/NIF, NIE, CIF, NUSS/NAF e IBAN español (módulo 97 + entidad bancaria). / *Spanish Tax ID, SSN & IBAN mathematical validator.*\n- **Limpiador de Privacidad EXIF y Conversor WebP** (`POST /api/v1/optimizar-imagen`): Elimina el 100 % de metadatos EXIF/GPS, redimensiona y convierte a WebP/PNG/AVIF. / *100% EXIF/GPS privacy stripper & WebP optimizer.*\n- **Radar de Subvenciones y Ayudas España (BDNS)** (`GET /api/v1/subvenciones-bdns`): Consulta estructurada y cacheada (6h) de ayudas públicas filtrable por palabra clave y comunidad. / *Structured Spanish public grants & subsidies radar.*",
     "version": "1.0.0"
   },
+  "servers": [
+    {
+      "url": "https://microapis-v3.onrender.com"
+    }
+  ],
   "paths": {
     "/health": {
       "get": {
